@@ -10,8 +10,9 @@
 *.safetensors
 
 # Datasets & logs
-data/
-datasets/
+/data/
+/datasets/
+.ipynb_checkpoints/
 *.log
 run.lock
 __pycache__/
