@@ -1,0 +1,17 @@
+# Model weights & large binary caches
+*.pth
+*.pth.tar
+*.pt
+*.ckpt
+*.bin
+*.safetensors
+
+# Datasets & logs
+data/
+datasets/
+*.log
+run.lock
+__pycache__/
+*.pyc
+.DS_Store
+.venv/

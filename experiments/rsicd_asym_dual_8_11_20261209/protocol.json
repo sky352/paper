@@ -1,0 +1,31 @@
+{
+  "dataset": "RSICD",
+  "gpu": 5,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "split_sha256": "9d31238de620ab89152bd9ed2897ff8b3552d7bddf88a9c00b0e342c86a96a97",
+  "class_cache_sha256": "46d60d7012c332f473b07e2e94706f83e8070f6d20967d63b9704995b567af4b",
+  "experiment_entry_sha256": "970af44c03e9d7cce0f5127f607699692909c0ec1180c5e0201580a5ee8775a8",
+  "shots": 16,
+  "epochs": 10,
+  "batch": 4,
+  "ctx_lr": 0.002,
+  "mma_lr": 0.0015,
+  "warmup_epochs": 1,
+  "warmup_lr": 1e-05,
+  "adapter_layers": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "adapter_bottleneck": 32,
+  "adapter_scale": 0.001,
+  "attribute_fusion": "0.50 * logits_prompt + 0.50 * logits_excl_attr (decoupled train: CE(prompt) + 0.25*CE(excl)); w_excl = softmax(15.0 * margin)",
+  "auxiliary_loss": "0.25 * CE(logits_excl_attr, label)",
+  "text_only_reg": "2.0 * (1 - cos(tf, ft_anchor)) + 4.0 * MSE(Gram(tf), Gram(ft_anchor)); W_IMG = 0",
+  "checkpoint": "highest Base test; paired Base and New"
+}

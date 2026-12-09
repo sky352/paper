@@ -1,0 +1,32 @@
+{
+  "dataset": "RSICD",
+  "arm": "asym_vv12_5_11",
+  "gpu": 3,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "split_sha256": "9d31238de620ab89152bd9ed2897ff8b3552d7bddf88a9c00b0e342c86a96a97",
+  "experiment_entry_sha256": "6053db807c22894109a6928e5a2dd920b6fa13c2e6e09e857aebf7d73963fb81",
+  "shots": 16,
+  "epochs": 10,
+  "batch": 4,
+  "ctx_lr": 0.002,
+  "mma_lr": 0.0015,
+  "adapter_layers": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "visual_hidden": 32,
+  "text_hidden": 32,
+  "use_iso_visual": false,
+  "prior_mode": "qwen_unif",
+  "loss": "CE(prompt) + 0.15*CE(prior_cls) + 0.15*CE(prior_vv12) + 2.0*L_tcos + 4.0*L_tgram; W_IMG=0",
+  "inference": "0.80*(0.50*l_prompt + 0.50*l_prior_cls) + 0.20*l_prior_vv12"
+}

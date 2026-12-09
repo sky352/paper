@@ -1,0 +1,1774 @@
+{
+  "dataset": "RSICD",
+  "shots": 16,
+  "gpu": 2,
+  "visual_gate_layers": [
+    8,
+    9,
+    10,
+    11
+  ],
+  "layer8_prototype_features": "post-adapter layer 8 output",
+  "baseline": "rsicd_lr_projection_20261203/high_frozen",
+  "parent_baseline": "rsicd_native768_visual_gate_8_11_20261208",
+  "H_definition": "harmonic mean of seed-mean Base and New",
+  "classification": {
+    "excl_attr_fusion": {
+      "Base": 96.2,
+      "New": 71.57450588496557,
+      "H": 82.08002079713711
+    },
+    "parent_gate_8_11": {
+      "Base": 96.28888888888889,
+      "New": 71.04152787030868,
+      "H": 81.76050614210948
+    },
+    "gate_9_11": {
+      "Base": 96.24444444444444,
+      "New": 70.15323117921386,
+      "H": 81.15328216599369
+    },
+    "shared_mma": {
+      "Base": 95.84444444444445,
+      "New": 68.88740839440374,
+      "H": 80.16027590290231
+    },
+    "reproduced_bimors": {
+      "Base": 95.22222222222223,
+      "New": 67.19964468132356,
+      "H": 78.79357159340316
+    }
+  },
+  "delta_vs_reproduced_bimors": {
+    "Base": 0.9777777777777743,
+    "New": 4.374861203642013,
+    "H": 3.2864492037339517
+  },
+  "delta_vs_parent_gate_8_11": {
+    "Base": -0.08888888888888857,
+    "New": 0.5329780146568908,
+    "H": 0.319514655027632
+  },
+  "paired_correct_then_shuffled": {
+    "n": 4503,
+    "new_accuracy": [
+      71.57450588496557,
+      71.30801687763713
+    ],
+    "close_pair_errors": [
+      624,
+      626
+    ],
+    "near_class_margins": [
+      3.225968610846056,
+      3.2227407363231553
+    ],
+    "prediction_flips": 49
+  },
+  "paired_fusion_modes_ablation": {
+    "modes": [
+      "excl",
+      "uniform",
+      "prompt_only"
+    ],
+    "n": 4503,
+    "new_accuracy": [
+      71.57450588496557,
+      71.57450588496557,
+      69.93115700644015
+    ],
+    "close_pair_errors": [
+      624,
+      624,
+      643
+    ]
+  },
+  "close_pair_3seed_comparison": [
+    {
+      "classes": [
+        "commercial",
+        "mediumresidential"
+      ],
+      "parent_gate_8_11_errors_3seed": 5,
+      "excl_attr_fusion_errors_3seed": 9,
+      "trained_prompt_only_errors_3seed": 4,
+      "delta_vs_parent": 4
+    },
+    {
+      "classes": [
+        "commercial",
+        "square"
+      ],
+      "parent_gate_8_11_errors_3seed": 74,
+      "excl_attr_fusion_errors_3seed": 117,
+      "trained_prompt_only_errors_3seed": 109,
+      "delta_vs_parent": 43
+    },
+    {
+      "classes": [
+        "mediumresidential",
+        "square"
+      ],
+      "parent_gate_8_11_errors_3seed": 13,
+      "excl_attr_fusion_errors_3seed": 11,
+      "trained_prompt_only_errors_3seed": 9,
+      "delta_vs_parent": -2
+    },
+    {
+      "classes": [
+        "bareland",
+        "desert"
+      ],
+      "parent_gate_8_11_errors_3seed": 183,
+      "excl_attr_fusion_errors_3seed": 201,
+      "trained_prompt_only_errors_3seed": 210,
+      "delta_vs_parent": 18
+    },
+    {
+      "classes": [
+        "park",
+        "square"
+      ],
+      "parent_gate_8_11_errors_3seed": 165,
+      "excl_attr_fusion_errors_3seed": 153,
+      "trained_prompt_only_errors_3seed": 156,
+      "delta_vs_parent": -12
+    },
+    {
+      "classes": [
+        "park",
+        "mediumresidential"
+      ],
+      "parent_gate_8_11_errors_3seed": 1,
+      "excl_attr_fusion_errors_3seed": 1,
+      "trained_prompt_only_errors_3seed": 1,
+      "delta_vs_parent": 0
+    },
+    {
+      "classes": [
+        "pond",
+        "river"
+      ],
+      "parent_gate_8_11_errors_3seed": 22,
+      "excl_attr_fusion_errors_3seed": 32,
+      "trained_prompt_only_errors_3seed": 34,
+      "delta_vs_parent": 10
+    },
+    {
+      "classes": [
+        "park",
+        "commercial"
+      ],
+      "parent_gate_8_11_errors_3seed": 5,
+      "excl_attr_fusion_errors_3seed": 44,
+      "trained_prompt_only_errors_3seed": 52,
+      "delta_vs_parent": 39
+    },
+    {
+      "classes": [
+        "commercial",
+        "parking"
+      ],
+      "parent_gate_8_11_errors_3seed": 152,
+      "excl_attr_fusion_errors_3seed": 41,
+      "trained_prompt_only_errors_3seed": 57,
+      "delta_vs_parent": -111
+    },
+    {
+      "classes": [
+        "mountain",
+        "bareland"
+      ],
+      "parent_gate_8_11_errors_3seed": 9,
+      "excl_attr_fusion_errors_3seed": 15,
+      "trained_prompt_only_errors_3seed": 11,
+      "delta_vs_parent": 6
+    }
+  ],
+  "per_seed": {
+    "1": {
+      "excl_attr_fusion": {
+        "arm": "native768_excl_attr_fusion_8_11",
+        "seed": 1,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 95.8,
+        "new_best": 69.02065289806795,
+        "H_same_best_checkpoint": 80.2348301790087,
+        "base_correct": 1437,
+        "base_total": 1500,
+        "new_correct": 1036,
+        "new_total": 1501
+      },
+      "parent_gate_8_11": {
+        "arm": "native768_visual_gate_8_11",
+        "seed": 1,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 96.26666666666667,
+        "new_best": 70.81945369753498,
+        "H_same_best_checkpoint": 81.60525515531333,
+        "base_correct": 1444,
+        "base_total": 1500,
+        "new_correct": 1063,
+        "new_total": 1501
+      },
+      "gate_9_11": {
+        "arm": "native768_visual_gate_9_11",
+        "seed": 1,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 95.93333333333334,
+        "new_best": 68.88740839440374,
+        "H_same_best_checkpoint": 80.19134779633941,
+        "base_correct": 1439,
+        "base_total": 1500,
+        "new_correct": 1034,
+        "new_total": 1501
+      },
+      "shared_mma": {
+        "arm": "native768_mma_9_11_split_lr",
+        "seed": 1,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 95.06666666666666,
+        "new_best": 68.88740839440374,
+        "H_same_best_checkpoint": 79.88695967357873,
+        "base_correct": 1426,
+        "base_total": 1500,
+        "new_correct": 1034,
+        "new_total": 1501
+      },
+      "reproduced_bimors": {
+        "arm": "high_frozen",
+        "seed": 1,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 94.53333333333333,
+        "new_best": 67.35509660226516,
+        "H_same_best_checkpoint": 78.66283960297598,
+        "base_correct": 1418,
+        "base_total": 1500,
+        "new_correct": 1011,
+        "new_total": 1501
+      },
+      "best_epoch": 6,
+      "paired_shuffle": {
+        "n": 1501,
+        "correct": [
+          1036,
+          1033
+        ],
+        "prediction_flips": 10,
+        "correct_when_matched_only": 3,
+        "correct_when_shuffled_only": 0,
+        "close_pair_errors": [
+          253,
+          254
+        ],
+        "near_class_margin_n": 1048,
+        "near_class_margins": [
+          2.6431297709923665,
+          2.63861223759542
+        ],
+        "same_class_donors": 101,
+        "donor_definition": "fixed random derangement of all 1501 New images",
+        "pair_definition": "ten highest inter-class cosines of the frozen candidate description means",
+        "pairs": [
+          {
+            "classes": [
+              "commercial",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              2,
+              4
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "square"
+            ],
+            "mutual_errors": [
+              33,
+              31
+            ]
+          },
+          {
+            "classes": [
+              "mediumresidential",
+              "square"
+            ],
+            "mutual_errors": [
+              1,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "bareland",
+              "desert"
+            ],
+            "mutual_errors": [
+              81,
+              81
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "square"
+            ],
+            "mutual_errors": [
+              79,
+              80
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              0,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "pond",
+              "river"
+            ],
+            "mutual_errors": [
+              10,
+              10
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "commercial"
+            ],
+            "mutual_errors": [
+              37,
+              37
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "parking"
+            ],
+            "mutual_errors": [
+              6,
+              6
+            ]
+          },
+          {
+            "classes": [
+              "mountain",
+              "bareland"
+            ],
+            "mutual_errors": [
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "parent_paired_shuffle": {
+        "n": 1501,
+        "correct": [
+          1063,
+          1060
+        ],
+        "prediction_flips": 33,
+        "correct_when_matched_only": 9,
+        "correct_when_shuffled_only": 6,
+        "close_pair_errors": [
+          194,
+          195
+        ],
+        "near_class_margin_n": 1048,
+        "near_class_margins": [
+          4.3363400524809155,
+          4.320133587786259
+        ],
+        "same_class_donors": 101,
+        "donor_definition": "fixed random derangement of all 1501 New images",
+        "pair_definition": "ten highest inter-class cosines of the frozen candidate description means",
+        "pairs": [
+          {
+            "classes": [
+              "commercial",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              1,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "square"
+            ],
+            "mutual_errors": [
+              36,
+              42
+            ]
+          },
+          {
+            "classes": [
+              "mediumresidential",
+              "square"
+            ],
+            "mutual_errors": [
+              4,
+              4
+            ]
+          },
+          {
+            "classes": [
+              "bareland",
+              "desert"
+            ],
+            "mutual_errors": [
+              65,
+              64
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "square"
+            ],
+            "mutual_errors": [
+              49,
+              49
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              1,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "pond",
+              "river"
+            ],
+            "mutual_errors": [
+              7,
+              6
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "commercial"
+            ],
+            "mutual_errors": [
+              1,
+              1
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "parking"
+            ],
+            "mutual_errors": [
+              29,
+              28
+            ]
+          },
+          {
+            "classes": [
+              "mountain",
+              "bareland"
+            ],
+            "mutual_errors": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "fusion_ablation": {
+        "modes": [
+          "excl",
+          "uniform",
+          "prompt_only"
+        ],
+        "n": 1501,
+        "correct": [
+          1036,
+          1037,
+          997
+        ],
+        "new_accuracy": [
+          69.02065289806795,
+          69.08727514990007,
+          66.42238507661558
+        ],
+        "close_pair_errors": [
+          253,
+          251,
+          253
+        ],
+        "exclusivity_weights_by_class": {
+          "school": [
+            0.3542,
+            0.2502,
+            0.3956
+          ],
+          "mountain": [
+            0.2755,
+            0.3702,
+            0.3543
+          ],
+          "park": [
+            0.3153,
+            0.5028,
+            0.1819
+          ],
+          "commercial": [
+            0.3227,
+            0.4295,
+            0.2478
+          ],
+          "parking": [
+            0.3428,
+            0.0849,
+            0.5723
+          ],
+          "mediumresidential": [
+            0.2564,
+            0.3151,
+            0.4285
+          ],
+          "meadow": [
+            0.4524,
+            0.2973,
+            0.2503
+          ],
+          "pond": [
+            0.2966,
+            0.3963,
+            0.3071
+          ],
+          "river": [
+            0.4735,
+            0.311,
+            0.2155
+          ],
+          "bareland": [
+            0.3954,
+            0.3033,
+            0.3013
+          ],
+          "desert": [
+            0.1942,
+            0.5609,
+            0.245
+          ],
+          "church": [
+            0.2754,
+            0.3611,
+            0.3635
+          ],
+          "stadium": [
+            0.3071,
+            0.1914,
+            0.5015
+          ],
+          "square": [
+            0.2081,
+            0.6504,
+            0.1415
+          ],
+          "beach": [
+            0.2553,
+            0.5985,
+            0.1462
+          ]
+        },
+        "pairs": [
+          {
+            "classes": [
+              "commercial",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              2,
+              1,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "square"
+            ],
+            "mutual_errors": [
+              33,
+              39,
+              25
+            ]
+          },
+          {
+            "classes": [
+              "mediumresidential",
+              "square"
+            ],
+            "mutual_errors": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "bareland",
+              "desert"
+            ],
+            "mutual_errors": [
+              81,
+              81,
+              85
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "square"
+            ],
+            "mutual_errors": [
+              79,
+              78,
+              82
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "pond",
+              "river"
+            ],
+            "mutual_errors": [
+              10,
+              10,
+              9
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "commercial"
+            ],
+            "mutual_errors": [
+              37,
+              34,
+              45
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "parking"
+            ],
+            "mutual_errors": [
+              6,
+              5,
+              5
+            ]
+          },
+          {
+            "classes": [
+              "mountain",
+              "bareland"
+            ],
+            "mutual_errors": [
+              4,
+              2,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    "2": {
+      "excl_attr_fusion": {
+        "arm": "native768_excl_attr_fusion_8_11",
+        "seed": 2,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 96.4,
+        "new_best": 73.15123251165889,
+        "H_same_best_checkpoint": 83.1816874423371,
+        "base_correct": 1446,
+        "base_total": 1500,
+        "new_correct": 1098,
+        "new_total": 1501
+      },
+      "parent_gate_8_11": {
+        "arm": "native768_visual_gate_8_11",
+        "seed": 2,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 95.8,
+        "new_best": 70.4197201865423,
+        "H_same_best_checkpoint": 81.17218806889736,
+        "base_correct": 1437,
+        "base_total": 1500,
+        "new_correct": 1057,
+        "new_total": 1501
+      },
+      "gate_9_11": {
+        "arm": "native768_visual_gate_9_11",
+        "seed": 2,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 96.8,
+        "new_best": 69.8201199200533,
+        "H_same_best_checkpoint": 81.12570812581369,
+        "base_correct": 1452,
+        "base_total": 1500,
+        "new_correct": 1048,
+        "new_total": 1501
+      },
+      "shared_mma": {
+        "arm": "native768_mma_9_11_split_lr",
+        "seed": 2,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 96.0,
+        "new_best": 69.02065289806795,
+        "H_same_best_checkpoint": 80.30488986499579,
+        "base_correct": 1440,
+        "base_total": 1500,
+        "new_correct": 1036,
+        "new_total": 1501
+      },
+      "reproduced_bimors": {
+        "arm": "high_frozen",
+        "seed": 2,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 95.46666666666667,
+        "new_best": 69.48700866089274,
+        "H_same_best_checkpoint": 80.43098258126427,
+        "base_correct": 1432,
+        "base_total": 1500,
+        "new_correct": 1043,
+        "new_total": 1501
+      },
+      "best_epoch": 9,
+      "paired_shuffle": {
+        "n": 1501,
+        "correct": [
+          1098,
+          1094
+        ],
+        "prediction_flips": 19,
+        "correct_when_matched_only": 8,
+        "correct_when_shuffled_only": 4,
+        "close_pair_errors": [
+          197,
+          199
+        ],
+        "near_class_margin_n": 1048,
+        "near_class_margins": [
+          3.518800691793893,
+          3.5221254770992365
+        ],
+        "same_class_donors": 101,
+        "donor_definition": "fixed random derangement of all 1501 New images",
+        "pair_definition": "ten highest inter-class cosines of the frozen candidate description means",
+        "pairs": [
+          {
+            "classes": [
+              "commercial",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              0,
+              1
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "square"
+            ],
+            "mutual_errors": [
+              72,
+              73
+            ]
+          },
+          {
+            "classes": [
+              "mediumresidential",
+              "square"
+            ],
+            "mutual_errors": [
+              2,
+              2
+            ]
+          },
+          {
+            "classes": [
+              "bareland",
+              "desert"
+            ],
+            "mutual_errors": [
+              63,
+              63
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "square"
+            ],
+            "mutual_errors": [
+              33,
+              32
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              0,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "pond",
+              "river"
+            ],
+            "mutual_errors": [
+              10,
+              11
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "commercial"
+            ],
+            "mutual_errors": [
+              5,
+              5
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "parking"
+            ],
+            "mutual_errors": [
+              6,
+              6
+            ]
+          },
+          {
+            "classes": [
+              "mountain",
+              "bareland"
+            ],
+            "mutual_errors": [
+              6,
+              6
+            ]
+          }
+        ]
+      },
+      "parent_paired_shuffle": {
+        "n": 1501,
+        "correct": [
+          1057,
+          1051
+        ],
+        "prediction_flips": 16,
+        "correct_when_matched_only": 8,
+        "correct_when_shuffled_only": 2,
+        "close_pair_errors": [
+          238,
+          240
+        ],
+        "near_class_margin_n": 1048,
+        "near_class_margins": [
+          3.8410886808206106,
+          3.855729663645038
+        ],
+        "same_class_donors": 101,
+        "donor_definition": "fixed random derangement of all 1501 New images",
+        "pair_definition": "ten highest inter-class cosines of the frozen candidate description means",
+        "pairs": [
+          {
+            "classes": [
+              "commercial",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              1,
+              1
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "square"
+            ],
+            "mutual_errors": [
+              17,
+              19
+            ]
+          },
+          {
+            "classes": [
+              "mediumresidential",
+              "square"
+            ],
+            "mutual_errors": [
+              2,
+              2
+            ]
+          },
+          {
+            "classes": [
+              "bareland",
+              "desert"
+            ],
+            "mutual_errors": [
+              64,
+              64
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "square"
+            ],
+            "mutual_errors": [
+              65,
+              66
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              0,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "pond",
+              "river"
+            ],
+            "mutual_errors": [
+              6,
+              6
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "commercial"
+            ],
+            "mutual_errors": [
+              3,
+              3
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "parking"
+            ],
+            "mutual_errors": [
+              73,
+              72
+            ]
+          },
+          {
+            "classes": [
+              "mountain",
+              "bareland"
+            ],
+            "mutual_errors": [
+              7,
+              7
+            ]
+          }
+        ]
+      },
+      "fusion_ablation": {
+        "modes": [
+          "excl",
+          "uniform",
+          "prompt_only"
+        ],
+        "n": 1501,
+        "correct": [
+          1098,
+          1100,
+          1094
+        ],
+        "new_accuracy": [
+          73.15123251165889,
+          73.28447701532312,
+          72.88474350433044
+        ],
+        "close_pair_errors": [
+          197,
+          195,
+          200
+        ],
+        "exclusivity_weights_by_class": {
+          "school": [
+            0.3542,
+            0.2502,
+            0.3956
+          ],
+          "mountain": [
+            0.2755,
+            0.3702,
+            0.3543
+          ],
+          "park": [
+            0.3153,
+            0.5028,
+            0.1819
+          ],
+          "commercial": [
+            0.3227,
+            0.4295,
+            0.2478
+          ],
+          "parking": [
+            0.3428,
+            0.0849,
+            0.5723
+          ],
+          "mediumresidential": [
+            0.2564,
+            0.3151,
+            0.4285
+          ],
+          "meadow": [
+            0.4524,
+            0.2973,
+            0.2503
+          ],
+          "pond": [
+            0.2966,
+            0.3963,
+            0.3071
+          ],
+          "river": [
+            0.4735,
+            0.311,
+            0.2155
+          ],
+          "bareland": [
+            0.3954,
+            0.3033,
+            0.3013
+          ],
+          "desert": [
+            0.1942,
+            0.5609,
+            0.245
+          ],
+          "church": [
+            0.2754,
+            0.3611,
+            0.3635
+          ],
+          "stadium": [
+            0.3071,
+            0.1914,
+            0.5015
+          ],
+          "square": [
+            0.2081,
+            0.6504,
+            0.1415
+          ],
+          "beach": [
+            0.2553,
+            0.5985,
+            0.1462
+          ]
+        },
+        "pairs": [
+          {
+            "classes": [
+              "commercial",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "square"
+            ],
+            "mutual_errors": [
+              72,
+              75,
+              76
+            ]
+          },
+          {
+            "classes": [
+              "mediumresidential",
+              "square"
+            ],
+            "mutual_errors": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "classes": [
+              "bareland",
+              "desert"
+            ],
+            "mutual_errors": [
+              63,
+              63,
+              64
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "square"
+            ],
+            "mutual_errors": [
+              33,
+              29,
+              30
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              0,
+              0,
+              1
+            ]
+          },
+          {
+            "classes": [
+              "pond",
+              "river"
+            ],
+            "mutual_errors": [
+              10,
+              11,
+              12
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "commercial"
+            ],
+            "mutual_errors": [
+              5,
+              3,
+              6
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "parking"
+            ],
+            "mutual_errors": [
+              6,
+              7,
+              5
+            ]
+          },
+          {
+            "classes": [
+              "mountain",
+              "bareland"
+            ],
+            "mutual_errors": [
+              6,
+              6,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "3": {
+      "excl_attr_fusion": {
+        "arm": "native768_excl_attr_fusion_8_11",
+        "seed": 3,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 96.4,
+        "new_best": 72.55163224516988,
+        "H_same_best_checkpoint": 82.7926579399392,
+        "base_correct": 1446,
+        "base_total": 1500,
+        "new_correct": 1089,
+        "new_total": 1501
+      },
+      "parent_gate_8_11": {
+        "arm": "native768_visual_gate_8_11",
+        "seed": 3,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 96.8,
+        "new_best": 71.88540972684876,
+        "H_same_best_checkpoint": 82.50278044588241,
+        "base_correct": 1452,
+        "base_total": 1500,
+        "new_correct": 1079,
+        "new_total": 1501
+      },
+      "gate_9_11": {
+        "arm": "native768_visual_gate_9_11",
+        "seed": 3,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 96.0,
+        "new_best": 71.75216522318455,
+        "H_same_best_checkpoint": 82.12362388600297,
+        "base_correct": 1440,
+        "base_total": 1500,
+        "new_correct": 1077,
+        "new_total": 1501
+      },
+      "shared_mma": {
+        "arm": "native768_mma_9_11_split_lr",
+        "seed": 3,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 96.46666666666667,
+        "new_best": 68.7541638907395,
+        "H_same_best_checkpoint": 80.28630515434763,
+        "base_correct": 1447,
+        "base_total": 1500,
+        "new_correct": 1032,
+        "new_total": 1501
+      },
+      "reproduced_bimors": {
+        "arm": "high_frozen",
+        "seed": 3,
+        "lr": 0.009,
+        "projection": "freeze_pt",
+        "base_best": 95.66666666666667,
+        "new_best": 64.7568287808128,
+        "H_same_best_checkpoint": 77.23394800847746,
+        "base_correct": 1435,
+        "base_total": 1500,
+        "new_correct": 972,
+        "new_total": 1501
+      },
+      "best_epoch": 7,
+      "paired_shuffle": {
+        "n": 1501,
+        "correct": [
+          1089,
+          1084
+        ],
+        "prediction_flips": 20,
+        "correct_when_matched_only": 9,
+        "correct_when_shuffled_only": 4,
+        "close_pair_errors": [
+          174,
+          173
+        ],
+        "near_class_margin_n": 1048,
+        "near_class_margins": [
+          3.5159753697519083,
+          3.507484494274809
+        ],
+        "same_class_donors": 101,
+        "donor_definition": "fixed random derangement of all 1501 New images",
+        "pair_definition": "ten highest inter-class cosines of the frozen candidate description means",
+        "pairs": [
+          {
+            "classes": [
+              "commercial",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              7,
+              6
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "square"
+            ],
+            "mutual_errors": [
+              12,
+              11
+            ]
+          },
+          {
+            "classes": [
+              "mediumresidential",
+              "square"
+            ],
+            "mutual_errors": [
+              8,
+              7
+            ]
+          },
+          {
+            "classes": [
+              "bareland",
+              "desert"
+            ],
+            "mutual_errors": [
+              57,
+              56
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "square"
+            ],
+            "mutual_errors": [
+              41,
+              42
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              1,
+              1
+            ]
+          },
+          {
+            "classes": [
+              "pond",
+              "river"
+            ],
+            "mutual_errors": [
+              12,
+              13
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "commercial"
+            ],
+            "mutual_errors": [
+              2,
+              2
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "parking"
+            ],
+            "mutual_errors": [
+              29,
+              30
+            ]
+          },
+          {
+            "classes": [
+              "mountain",
+              "bareland"
+            ],
+            "mutual_errors": [
+              5,
+              5
+            ]
+          }
+        ]
+      },
+      "parent_paired_shuffle": {
+        "n": 1501,
+        "correct": [
+          1079,
+          1078
+        ],
+        "prediction_flips": 16,
+        "correct_when_matched_only": 4,
+        "correct_when_shuffled_only": 3,
+        "close_pair_errors": [
+          197,
+          200
+        ],
+        "near_class_margin_n": 1048,
+        "near_class_margins": [
+          3.7061217795801524,
+          3.7147915672709924
+        ],
+        "same_class_donors": 101,
+        "donor_definition": "fixed random derangement of all 1501 New images",
+        "pair_definition": "ten highest inter-class cosines of the frozen candidate description means",
+        "pairs": [
+          {
+            "classes": [
+              "commercial",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              3,
+              3
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "square"
+            ],
+            "mutual_errors": [
+              21,
+              23
+            ]
+          },
+          {
+            "classes": [
+              "mediumresidential",
+              "square"
+            ],
+            "mutual_errors": [
+              7,
+              7
+            ]
+          },
+          {
+            "classes": [
+              "bareland",
+              "desert"
+            ],
+            "mutual_errors": [
+              54,
+              55
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "square"
+            ],
+            "mutual_errors": [
+              51,
+              50
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              0,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "pond",
+              "river"
+            ],
+            "mutual_errors": [
+              9,
+              9
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "commercial"
+            ],
+            "mutual_errors": [
+              1,
+              1
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "parking"
+            ],
+            "mutual_errors": [
+              50,
+              51
+            ]
+          },
+          {
+            "classes": [
+              "mountain",
+              "bareland"
+            ],
+            "mutual_errors": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "fusion_ablation": {
+        "modes": [
+          "excl",
+          "uniform",
+          "prompt_only"
+        ],
+        "n": 1501,
+        "correct": [
+          1089,
+          1086,
+          1058
+        ],
+        "new_accuracy": [
+          72.55163224516988,
+          72.35176548967355,
+          70.48634243837442
+        ],
+        "close_pair_errors": [
+          174,
+          178,
+          190
+        ],
+        "exclusivity_weights_by_class": {
+          "school": [
+            0.3542,
+            0.2502,
+            0.3956
+          ],
+          "mountain": [
+            0.2755,
+            0.3702,
+            0.3543
+          ],
+          "park": [
+            0.3153,
+            0.5028,
+            0.1819
+          ],
+          "commercial": [
+            0.3227,
+            0.4295,
+            0.2478
+          ],
+          "parking": [
+            0.3428,
+            0.0849,
+            0.5723
+          ],
+          "mediumresidential": [
+            0.2564,
+            0.3151,
+            0.4285
+          ],
+          "meadow": [
+            0.4524,
+            0.2973,
+            0.2503
+          ],
+          "pond": [
+            0.2966,
+            0.3963,
+            0.3071
+          ],
+          "river": [
+            0.4735,
+            0.311,
+            0.2155
+          ],
+          "bareland": [
+            0.3954,
+            0.3033,
+            0.3013
+          ],
+          "desert": [
+            0.1942,
+            0.5609,
+            0.245
+          ],
+          "church": [
+            0.2754,
+            0.3611,
+            0.3635
+          ],
+          "stadium": [
+            0.3071,
+            0.1914,
+            0.5015
+          ],
+          "square": [
+            0.2081,
+            0.6504,
+            0.1415
+          ],
+          "beach": [
+            0.2553,
+            0.5985,
+            0.1462
+          ]
+        },
+        "pairs": [
+          {
+            "classes": [
+              "commercial",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              7,
+              7,
+              4
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "square"
+            ],
+            "mutual_errors": [
+              12,
+              12,
+              8
+            ]
+          },
+          {
+            "classes": [
+              "mediumresidential",
+              "square"
+            ],
+            "mutual_errors": [
+              8,
+              8,
+              8
+            ]
+          },
+          {
+            "classes": [
+              "bareland",
+              "desert"
+            ],
+            "mutual_errors": [
+              57,
+              57,
+              61
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "square"
+            ],
+            "mutual_errors": [
+              41,
+              39,
+              44
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "mediumresidential"
+            ],
+            "mutual_errors": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "classes": [
+              "pond",
+              "river"
+            ],
+            "mutual_errors": [
+              12,
+              14,
+              13
+            ]
+          },
+          {
+            "classes": [
+              "park",
+              "commercial"
+            ],
+            "mutual_errors": [
+              2,
+              2,
+              1
+            ]
+          },
+          {
+            "classes": [
+              "commercial",
+              "parking"
+            ],
+            "mutual_errors": [
+              29,
+              33,
+              47
+            ]
+          },
+          {
+            "classes": [
+              "mountain",
+              "bareland"
+            ],
+            "mutual_errors": [
+              5,
+              5,
+              4
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
