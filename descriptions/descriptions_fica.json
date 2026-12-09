@@ -1,0 +1,666 @@
+{
+  "dataset": "RSICD",
+  "model": "qwen3.7-plus",
+  "workflow": "FICA section 4.2.1",
+  "class_count": 30,
+  "prompts": {
+    "describe": "Please describe the distinctive visual characteristics of {class} in remote-sensing imagery.",
+    "extract": "List the fine-grained visual attributes that are most characteristic of {class}.",
+    "filter": "Among the following attributes {attributes}, which ones are distinctive for {class} and unlikely to characterize other remote-sensing scene categories?"
+  },
+  "classes": [
+    {
+      "id": 0,
+      "label": "center",
+      "name": "urban center",
+      "description": "a photo of a urban center. dense rectangular building rooftops, irregular building rooftops, high albedo concrete and glass, complex grid of intersecting roads, dark shadows from tall structures, highly textured heterogeneous landscape, minimal visible vegetation.",
+      "raw_description": "Urban centers in overhead imagery display dense clusters of rectangular and irregular building rooftops with high albedo materials like concrete and glass. A complex grid of intersecting roads, parking lots, and dark shadows cast by tall structures creates a highly textured, heterogeneous landscape with minimal visible vegetation.",
+      "candidate_attributes": [
+        "dense rectangular building rooftops",
+        "irregular building rooftops",
+        "high albedo concrete and glass",
+        "complex grid of intersecting roads",
+        "dark shadows from tall structures",
+        "highly textured heterogeneous landscape",
+        "minimal visible vegetation"
+      ],
+      "filtered_attributes": [
+        "dense rectangular building rooftops",
+        "irregular building rooftops",
+        "high albedo concrete and glass",
+        "complex grid of intersecting roads",
+        "dark shadows from tall structures",
+        "highly textured heterogeneous landscape",
+        "minimal visible vegetation"
+      ]
+    },
+    {
+      "id": 1,
+      "label": "farmland",
+      "name": "farmland",
+      "description": "a photo of a farmland. large regular geometric patches, varying crop colors, distinctive linear patterns of plowed soil, crop rows, narrow dirt paths, irrigation canals, sparse tree lines, structured mosaic-like texture.",
+      "raw_description": "Farmland appears as large, regular geometric patches of varying colors, reflecting different crop types and growth stages. Distinctive linear patterns from plowed soil or crop rows are often visible. The landscape is highly organized, separated by narrow dirt paths, irrigation canals, or sparse tree lines, creating a structured, mosaic-like texture.",
+      "candidate_attributes": [
+        "large regular geometric patches",
+        "varying crop colors",
+        "distinctive linear patterns of plowed soil",
+        "crop rows",
+        "narrow dirt paths",
+        "irrigation canals",
+        "sparse tree lines",
+        "structured mosaic-like texture"
+      ],
+      "filtered_attributes": [
+        "large regular geometric patches",
+        "varying crop colors",
+        "distinctive linear patterns of plowed soil",
+        "crop rows",
+        "narrow dirt paths",
+        "irrigation canals",
+        "sparse tree lines",
+        "structured mosaic-like texture"
+      ]
+    },
+    {
+      "id": 2,
+      "label": "baseballfield",
+      "name": "baseball field",
+      "description": "a photo of a baseball field. diamond-shaped infield, light-colored dirt, central green grass pitcher's mound, large circular arc of outfield grass, sharp foul lines, base paths, contrasting geometric divisions.",
+      "raw_description": "A baseball field features a distinctive diamond-shaped infield composed of light-colored dirt surrounding a central green grass pitcher's mound. The outer boundary forms a large, circular arc of manicured green outfield grass. Foul lines and base paths create sharp, contrasting geometric divisions across the neatly maintained athletic surface.",
+      "candidate_attributes": [
+        "diamond-shaped infield",
+        "light-colored dirt",
+        "central green grass pitcher's mound",
+        "large circular arc of outfield grass",
+        "sharp foul lines",
+        "base paths",
+        "contrasting geometric divisions"
+      ],
+      "filtered_attributes": [
+        "diamond-shaped infield",
+        "light-colored dirt",
+        "central green grass pitcher's mound",
+        "large circular arc of outfield grass",
+        "sharp foul lines",
+        "base paths",
+        "contrasting geometric divisions"
+      ]
+    },
+    {
+      "id": 3,
+      "label": "playground",
+      "name": "outdoor playground",
+      "description": "a photo of a outdoor playground. brightly colored recreational structures, distinct shadows from structures, vibrant uniform patches of rubber mulch, synthetic turf, compact highly textured areas, surrounded by plain green grass.",
+      "raw_description": "Outdoor playgrounds display small, brightly colored recreational structures like slides and swing sets casting distinct shadows. The ground surface often features vibrant, uniform patches of red, blue, or green rubber mulch or synthetic turf. These compact, highly textured areas are typically surrounded by larger expanses of plain green grass.",
+      "candidate_attributes": [
+        "brightly colored recreational structures",
+        "distinct shadows from structures",
+        "vibrant uniform patches of rubber mulch",
+        "synthetic turf",
+        "compact highly textured areas",
+        "surrounded by plain green grass"
+      ],
+      "filtered_attributes": [
+        "brightly colored recreational structures",
+        "distinct shadows from structures",
+        "vibrant uniform patches of rubber mulch",
+        "synthetic turf",
+        "compact highly textured areas",
+        "surrounded by plain green grass"
+      ]
+    },
+    {
+      "id": 4,
+      "label": "industrial",
+      "name": "industrial area",
+      "description": "a photo of a industrial area. massive flat-roofed warehouse buildings, long rectangular manufacturing facilities, numerous small vehicles and large trucks, rail spurs, expansive barren concrete surfaces.",
+      "raw_description": "Industrial areas are characterized by massive, flat-roofed warehouse buildings and long, rectangular manufacturing facilities. The imagery reveals extensive paved parking lots filled with numerous small vehicles and large trucks. Wide loading docks, rail spurs, and expansive, barren concrete or asphalt surfaces create a highly structured, low-texture commercial landscape.",
+      "candidate_attributes": [
+        "massive flat-roofed warehouse buildings",
+        "long rectangular manufacturing facilities",
+        "extensive paved parking lots",
+        "numerous small vehicles and large trucks",
+        "wide loading docks",
+        "rail spurs",
+        "expansive barren concrete surfaces"
+      ],
+      "filtered_attributes": [
+        "massive flat-roofed warehouse buildings",
+        "long rectangular manufacturing facilities",
+        "numerous small vehicles and large trucks",
+        "rail spurs",
+        "expansive barren concrete surfaces"
+      ]
+    },
+    {
+      "id": 5,
+      "label": "storagetanks",
+      "name": "storage tank area",
+      "description": "a photo of a storage tank area. perfectly circular uniform-sized structures, closely grouped tanks, open paved or gravel yards, distinct sharp circular shadows, metallic or white roofs, bright highly reflective spots, darker flat background.",
+      "raw_description": "Storage tank areas consist of numerous perfectly circular, uniform-sized structures grouped closely together in open, paved, or gravel-covered yards. The tanks cast distinct, sharp circular shadows depending on the sun's angle. Their metallic or white roofs create bright, highly reflective spots against the darker, flat background of the industrial facility.",
+      "candidate_attributes": [
+        "perfectly circular uniform-sized structures",
+        "closely grouped tanks",
+        "open paved or gravel yards",
+        "distinct sharp circular shadows",
+        "metallic or white roofs",
+        "bright highly reflective spots",
+        "darker flat background"
+      ],
+      "filtered_attributes": [
+        "perfectly circular uniform-sized structures",
+        "closely grouped tanks",
+        "open paved or gravel yards",
+        "distinct sharp circular shadows",
+        "metallic or white roofs",
+        "bright highly reflective spots",
+        "darker flat background"
+      ]
+    },
+    {
+      "id": 6,
+      "label": "resort",
+      "name": "resort",
+      "description": "a photo of a resort. clusters of low-rise uniformly styled buildings, extensively manicured bright green lawns, dense landscaping, vibrant blue swimming pools, winding paved walkways, recreational facilities like tennis courts, highly organized lush texture.",
+      "raw_description": "Resorts feature clusters of low-rise, uniformly styled buildings surrounded by extensively manicured, bright green lawns and dense landscaping. Distinctive visual cues include vibrant blue swimming pools, winding paved walkways, and recreational facilities like tennis courts. The overall texture is highly organized, lush, and visually distinct from natural vegetation.",
+      "candidate_attributes": [
+        "clusters of low-rise uniformly styled buildings",
+        "extensively manicured bright green lawns",
+        "dense landscaping",
+        "vibrant blue swimming pools",
+        "winding paved walkways",
+        "recreational facilities like tennis courts",
+        "highly organized lush texture"
+      ],
+      "filtered_attributes": [
+        "clusters of low-rise uniformly styled buildings",
+        "extensively manicured bright green lawns",
+        "dense landscaping",
+        "vibrant blue swimming pools",
+        "winding paved walkways",
+        "recreational facilities like tennis courts",
+        "highly organized lush texture"
+      ]
+    },
+    {
+      "id": 7,
+      "label": "forest",
+      "name": "forest",
+      "description": "a photo of a forest. vast continuous expanses of dark green, highly rough mottled texture, individual tree canopies, lack of geometric boundaries, dense heterogeneous canopy, deep irregular shadows, natural unstructured surface.",
+      "raw_description": "Forests appear as vast, continuous expanses of dark to medium green with a highly rough, mottled texture caused by individual tree canopies. Unlike agricultural areas, forests lack geometric boundaries or straight lines. The dense, heterogeneous canopy creates deep, irregular shadows, presenting a natural, unstructured, and visually complex surface in overhead imagery.",
+      "candidate_attributes": [
+        "vast continuous expanses of dark green",
+        "highly rough mottled texture",
+        "individual tree canopies",
+        "lack of geometric boundaries",
+        "dense heterogeneous canopy",
+        "deep irregular shadows",
+        "natural unstructured surface"
+      ],
+      "filtered_attributes": [
+        "vast continuous expanses of dark green",
+        "highly rough mottled texture",
+        "individual tree canopies",
+        "lack of geometric boundaries",
+        "dense heterogeneous canopy",
+        "deep irregular shadows",
+        "natural unstructured surface"
+      ]
+    },
+    {
+      "id": 8,
+      "label": "bridge",
+      "name": "bridge",
+      "description": "a photo of a bridge. distinct linear structures, crossing over dark reflective water, long straight shadows, parallel roadway lines, structural support pillars, connecting ramps, sharp geometric contrast.",
+      "raw_description": "Bridges appear as distinct, linear structures crossing over dark, reflective bodies of water or deep valleys. They cast long, straight shadows on the underlying surface. Visible cues include parallel roadway lines, structural support pillars emerging from the water, and connecting ramps, creating a sharp geometric contrast against the natural background.",
+      "candidate_attributes": [
+        "distinct linear structures",
+        "crossing over dark reflective water",
+        "long straight shadows",
+        "parallel roadway lines",
+        "structural support pillars",
+        "connecting ramps",
+        "sharp geometric contrast"
+      ],
+      "filtered_attributes": [
+        "distinct linear structures",
+        "crossing over dark reflective water",
+        "long straight shadows",
+        "parallel roadway lines",
+        "structural support pillars",
+        "connecting ramps",
+        "sharp geometric contrast"
+      ]
+    },
+    {
+      "id": 9,
+      "label": "port",
+      "name": "port",
+      "description": "a photo of a port. extensive concrete docks and piers, large gantry cranes, rectangular shipping containers in colorful grids, massive cargo ships moored at berths, interface between dark water and industrial land.",
+      "raw_description": "Ports are situated along coastlines or rivers, featuring extensive concrete docks and piers extending into the water. Distinctive cues include large, gantry cranes, rectangular shipping containers stacked in neat, colorful grids, and massive cargo ships moored at berths. The interface between dark water and highly structured, industrial land is highly prominent.",
+      "candidate_attributes": [
+        "extensive concrete docks and piers",
+        "large gantry cranes",
+        "rectangular shipping containers in colorful grids",
+        "massive cargo ships moored at berths",
+        "interface between dark water and industrial land",
+        "highly structured commercial landscape"
+      ],
+      "filtered_attributes": [
+        "extensive concrete docks and piers",
+        "large gantry cranes",
+        "rectangular shipping containers in colorful grids",
+        "massive cargo ships moored at berths",
+        "interface between dark water and industrial land"
+      ]
+    },
+    {
+      "id": 10,
+      "label": "railwaystation",
+      "name": "railway station",
+      "description": "a photo of a railway station. parallel steel tracks, passenger platforms, large canopy roofs, stationary trains.",
+      "raw_description": "In overhead imagery, a railway station features multiple parallel steel tracks converging at passenger platforms. Distinctive elements include elongated station buildings, large canopy roofs covering the tracks, and stationary trains. The surrounding area often shows connecting roads, pedestrian pathways, and parking zones specifically designed for passenger drop-offs and pick-ups.",
+      "candidate_attributes": [
+        "parallel steel tracks",
+        "passenger platforms",
+        "elongated station buildings",
+        "large canopy roofs",
+        "stationary trains",
+        "pedestrian pathways"
+      ],
+      "filtered_attributes": [
+        "parallel steel tracks",
+        "passenger platforms",
+        "large canopy roofs",
+        "stationary trains"
+      ]
+    },
+    {
+      "id": 11,
+      "label": "sparseresidential",
+      "name": "sparse residential area",
+      "description": "a photo of a sparse residential area. widely scattered individual houses, large vegetated yards, low building density, winding local roads.",
+      "raw_description": "Overhead views of sparse residential areas reveal widely scattered individual houses with large, heavily vegetated yards. The layout is characterized by low building density, winding or curving local roads, and abundant green spaces. Roofs are typically small and distinct, surrounded by private driveways, trees, and open grassy areas separating the structures.",
+      "candidate_attributes": [
+        "widely scattered individual houses",
+        "large vegetated yards",
+        "low building density",
+        "winding local roads",
+        "small distinct roofs",
+        "private driveways"
+      ],
+      "filtered_attributes": [
+        "widely scattered individual houses",
+        "large vegetated yards",
+        "low building density",
+        "winding local roads"
+      ]
+    },
+    {
+      "id": 12,
+      "label": "viaduct",
+      "name": "viaduct",
+      "description": "a photo of a viaduct. repetitive supporting pillars, continuous elevated deck, distinct parallel linear shadow.",
+      "raw_description": "A viaduct appears as a long, linear elevated structure crossing over deep valleys, busy roads, or wide rivers. In overhead imagery, it is distinguished by a series of repetitive pillars or arches supporting a continuous deck. The structure casts a distinct, parallel linear shadow on the ground below, highlighting its elevated nature.",
+      "candidate_attributes": [
+        "long linear elevated structure",
+        "repetitive supporting pillars",
+        "continuous elevated deck",
+        "distinct parallel linear shadow",
+        "crossing over deep valleys"
+      ],
+      "filtered_attributes": [
+        "repetitive supporting pillars",
+        "continuous elevated deck",
+        "distinct parallel linear shadow"
+      ]
+    },
+    {
+      "id": 13,
+      "label": "airport",
+      "name": "airport",
+      "description": "a photo of a airport. extensive flat paved runways, intersecting concrete taxiways, small white airplane shapes.",
+      "raw_description": "Airports are easily identified by extensive, flat, paved runways and intersecting concrete taxiways. Overhead imagery shows large aprons where numerous small, white airplane shapes are parked. Distinctive terminal buildings, hangars, and cargo facilities surround these paved areas, all connected by a complex network of access roads and service lanes.",
+      "candidate_attributes": [
+        "extensive flat paved runways",
+        "intersecting concrete taxiways",
+        "large paved aprons",
+        "small white airplane shapes",
+        "distinctive terminal buildings",
+        "complex access road network"
+      ],
+      "filtered_attributes": [
+        "extensive flat paved runways",
+        "intersecting concrete taxiways",
+        "small white airplane shapes"
+      ]
+    },
+    {
+      "id": 14,
+      "label": "denseresidential",
+      "name": "dense residential area",
+      "description": "a photo of a dense residential area. tightly packed residential buildings, continuous urban blocks, narrow grid-like streets, highly textured compact pattern.",
+      "raw_description": "Dense residential areas display tightly packed residential buildings with minimal spacing between them. Overhead imagery reveals a high concentration of varied roof shapes and colors, forming continuous urban blocks. Streets are often narrow and grid-like, with very small or nonexistent private yards, creating a highly textured and compact visual pattern.",
+      "candidate_attributes": [
+        "tightly packed residential buildings",
+        "varied roof shapes and colors",
+        "continuous urban blocks",
+        "narrow grid-like streets",
+        "highly textured compact pattern"
+      ],
+      "filtered_attributes": [
+        "tightly packed residential buildings",
+        "continuous urban blocks",
+        "narrow grid-like streets",
+        "highly textured compact pattern"
+      ]
+    },
+    {
+      "id": 15,
+      "label": "school",
+      "name": "school campus",
+      "description": "a photo of a school campus. brightly colored sports fields, running tracks, geometrically marked sports courts.",
+      "raw_description": "School campuses feature large, centralized main buildings surrounded by distinct outdoor recreational facilities. Overhead imagery clearly shows brightly colored sports fields, running tracks, and geometrically marked basketball or tennis courts. Open grassy courtyards, playgrounds, and dedicated parking lots for staff and buses are also prominent visual indicators of these educational zones.",
+      "candidate_attributes": [
+        "large centralized main buildings",
+        "brightly colored sports fields",
+        "running tracks",
+        "geometrically marked sports courts",
+        "open grassy courtyards",
+        "dedicated parking lots"
+      ],
+      "filtered_attributes": [
+        "brightly colored sports fields",
+        "running tracks",
+        "geometrically marked sports courts"
+      ]
+    },
+    {
+      "id": 16,
+      "label": "mountain",
+      "name": "mountain",
+      "description": "a photo of a mountain. steep slopes and deep valleys, prominent ridgelines, distinct elevation shadows.",
+      "raw_description": "Mountains exhibit rugged, highly textured terrain with significant topographic relief. Overhead imagery highlights steep slopes, deep valleys, and prominent ridgelines. Strong directional lighting creates distinct shadows that emphasize the elevation changes. Vegetation patterns often vary with altitude, and winding, narrow roads may be seen carving through the steep, rocky landscapes.",
+      "candidate_attributes": [
+        "rugged highly textured terrain",
+        "steep slopes and deep valleys",
+        "prominent ridgelines",
+        "distinct elevation shadows",
+        "varying vegetation patterns",
+        "winding narrow roads"
+      ],
+      "filtered_attributes": [
+        "steep slopes and deep valleys",
+        "prominent ridgelines",
+        "distinct elevation shadows"
+      ]
+    },
+    {
+      "id": 17,
+      "label": "park",
+      "name": "urban park",
+      "description": "a photo of a urban park. large contiguous green spaces, open grassy lawns, small ponds.",
+      "raw_description": "Urban parks appear as large, contiguous green spaces embedded within heavily developed areas. Overhead imagery shows dense tree canopies, open grassy lawns, and winding pedestrian pathways. Distinctive features often include small ponds, geometric sports courts, and playgrounds. The lush, uniform green texture sharply contrasts with the surrounding gray, built-up urban environment.",
+      "candidate_attributes": [
+        "large contiguous green spaces",
+        "dense tree canopies",
+        "open grassy lawns",
+        "winding pedestrian pathways",
+        "small ponds",
+        "lush uniform green texture"
+      ],
+      "filtered_attributes": [
+        "large contiguous green spaces",
+        "open grassy lawns",
+        "small ponds"
+      ]
+    },
+    {
+      "id": 18,
+      "label": "commercial",
+      "name": "commercial area",
+      "description": "a photo of a commercial area. wide roads and drive-through lanes.",
+      "raw_description": "Commercial areas are characterized by large, flat-roofed buildings and expansive paved parking lots. Overhead imagery reveals a high density of wide roads, drive-through lanes, and loading docks. The visual texture is dominated by vast impervious surfaces, with vehicles neatly arranged in parking spaces and prominent access points connecting to major arterial streets.",
+      "candidate_attributes": [
+        "large flat-roofed buildings",
+        "expansive paved parking lots",
+        "wide roads and drive-through lanes",
+        "loading docks",
+        "vast impervious surfaces",
+        "neatly arranged vehicles"
+      ],
+      "filtered_attributes": [
+        "wide roads and drive-through lanes"
+      ]
+    },
+    {
+      "id": 19,
+      "label": "parking",
+      "name": "parking lot",
+      "description": "a photo of a parking lot. parallel white parking lines, rows of rectangular vehicle shapes, organized parking bays, geometric highly structured asphalt pattern.",
+      "raw_description": "Parking lots are large, flat, paved surfaces distinctly marked by parallel white lines forming individual parking spaces. Overhead imagery shows rows of small, rectangular vehicle shapes parked in organized bays. Wide driving aisles separate these rows, and the overall geometric, highly structured pattern of asphalt and cars contrasts with surrounding natural or built features.",
+      "candidate_attributes": [
+        "large flat paved surfaces",
+        "parallel white parking lines",
+        "rows of rectangular vehicle shapes",
+        "organized parking bays",
+        "wide driving aisles",
+        "geometric highly structured asphalt pattern"
+      ],
+      "filtered_attributes": [
+        "parallel white parking lines",
+        "rows of rectangular vehicle shapes",
+        "organized parking bays",
+        "geometric highly structured asphalt pattern"
+      ]
+    },
+    {
+      "id": 20,
+      "label": "mediumresidential",
+      "name": "medium-density residential area",
+      "description": "a photo of a medium-density residential area. closely spaced single-family houses, small yards, structured grid-like or curvilinear patterns.",
+      "raw_description": "Medium-density residential areas feature closely spaced, single-family houses with small yards and narrow streets. The rooftops display varied colors and textures, interspersed with patches of green vegetation like trees and lawns. Driveways and sidewalks create a structured, grid-like or curvilinear pattern, distinguishing them from high-density urban blocks.",
+      "candidate_attributes": [
+        "closely spaced single-family houses",
+        "small yards",
+        "narrow streets",
+        "varied rooftop colors and textures",
+        "patches of green vegetation",
+        "structured grid-like or curvilinear patterns"
+      ],
+      "filtered_attributes": [
+        "closely spaced single-family houses",
+        "small yards",
+        "structured grid-like or curvilinear patterns"
+      ]
+    },
+    {
+      "id": 21,
+      "label": "meadow",
+      "name": "meadow",
+      "description": "a photo of a meadow. smooth low-lying texture, lack of tall canopy shadows, bright green or yellowish-green coloration, bordered by tree lines or fences.",
+      "raw_description": "Meadows appear as expansive, uniform patches of bright green or yellowish-green vegetation in overhead imagery. They lack the tall, distinct canopy shadows of forests, presenting a smooth, low-lying texture. Often bordered by tree lines or fences, these open grassy areas show consistent coloration without the rigid geometric patterns of agricultural fields.",
+      "candidate_attributes": [
+        "expansive uniform patches of vegetation",
+        "bright green or yellowish-green coloration",
+        "smooth low-lying texture",
+        "lack of tall canopy shadows",
+        "bordered by tree lines or fences",
+        "consistent coloration"
+      ],
+      "filtered_attributes": [
+        "smooth low-lying texture",
+        "lack of tall canopy shadows",
+        "bright green or yellowish-green coloration",
+        "bordered by tree lines or fences"
+      ]
+    },
+    {
+      "id": 22,
+      "label": "pond",
+      "name": "pond",
+      "description": "a photo of a pond. small distinct bodies of water, irregularly shaped, isolated and non-flowing, sharp boundaries.",
+      "raw_description": "Ponds appear as small, distinct, and often irregularly shaped bodies of dark blue or black water surrounded by land. In overhead imagery, they exhibit a smooth, uniform texture with sharp boundaries, contrasting sharply with adjacent green vegetation or brown soil. They lack the flowing characteristics of rivers and are typically isolated.",
+      "candidate_attributes": [
+        "small distinct bodies of water",
+        "irregularly shaped",
+        "dark blue or black water",
+        "smooth uniform texture",
+        "sharp boundaries",
+        "isolated and non-flowing"
+      ],
+      "filtered_attributes": [
+        "small distinct bodies of water",
+        "irregularly shaped",
+        "isolated and non-flowing",
+        "sharp boundaries"
+      ]
+    },
+    {
+      "id": 23,
+      "label": "river",
+      "name": "river",
+      "description": "a photo of a river. long continuous winding bands of water, distinct meandering or braided patterns, flowing linear shape, bordered by riparian vegetation or banks.",
+      "raw_description": "Rivers manifest as long, continuous, winding bands of dark blue or black water cutting through the landscape. Overhead imagery reveals their smooth, uniform texture and distinct meandering or braided patterns. They are bordered by riparian vegetation or banks, clearly distinguishing their flowing, linear shape from the static, enclosed forms of lakes or ponds.",
+      "candidate_attributes": [
+        "long continuous winding bands of water",
+        "dark blue or black water",
+        "smooth uniform texture",
+        "distinct meandering or braided patterns",
+        "bordered by riparian vegetation or banks",
+        "flowing linear shape"
+      ],
+      "filtered_attributes": [
+        "long continuous winding bands of water",
+        "distinct meandering or braided patterns",
+        "flowing linear shape",
+        "bordered by riparian vegetation or banks"
+      ]
+    },
+    {
+      "id": 24,
+      "label": "bareland",
+      "name": "bare land",
+      "description": "a photo of a bare land. large open expanses of exposed soil or rock, subtle variations from erosion or tire tracks, distinctly devoid of plants.",
+      "raw_description": "Bare land appears as large, open expanses of exposed soil, sand, or rock, lacking any significant vegetation cover. In overhead imagery, it displays a uniform, smooth texture with light brown, tan, or grayish hues. The surface may show subtle variations from erosion, tire tracks, or small rocks, but remains distinctly devoid of plants.",
+      "candidate_attributes": [
+        "large open expanses of exposed soil or rock",
+        "lack of significant vegetation cover",
+        "uniform smooth texture",
+        "light brown tan or grayish hues",
+        "subtle variations from erosion or tire tracks",
+        "distinctly devoid of plants"
+      ],
+      "filtered_attributes": [
+        "large open expanses of exposed soil or rock",
+        "subtle variations from erosion or tire tracks",
+        "distinctly devoid of plants"
+      ]
+    },
+    {
+      "id": 25,
+      "label": "desert",
+      "name": "desert",
+      "description": "a photo of a desert. vast arid landscapes, smooth sand dunes or rocky plains, distinct wind-blown ripple patterns, scattered isolated dark shrubs.",
+      "raw_description": "Deserts present as vast, arid landscapes dominated by light brown, tan, or reddish hues in overhead imagery. They feature sparse or completely absent vegetation, revealing smooth sand dunes, rocky plains, or dry riverbeds. The texture is generally uniform but may show distinct wind-blown ripple patterns or scattered, isolated dark shrubs.",
+      "candidate_attributes": [
+        "vast arid landscapes",
+        "light brown tan or reddish hues",
+        "sparse or absent vegetation",
+        "smooth sand dunes or rocky plains",
+        "distinct wind-blown ripple patterns",
+        "scattered isolated dark shrubs"
+      ],
+      "filtered_attributes": [
+        "vast arid landscapes",
+        "smooth sand dunes or rocky plains",
+        "distinct wind-blown ripple patterns",
+        "scattered isolated dark shrubs"
+      ]
+    },
+    {
+      "id": 26,
+      "label": "church",
+      "name": "church",
+      "description": "a photo of a church. distinct cruciform or rectangular building footprints, prominent tall steeples or spires, dark or cross-shaped roofs.",
+      "raw_description": "Churches are identifiable by their distinct cruciform or rectangular building footprints and prominent, tall steeples or spires casting long, sharp shadows. In overhead imagery, the roof is often dark or cross-shaped, surrounded by paved parking lots or small green courtyards. The towering vertical structures create highly visible, dark linear shadows on the ground.",
+      "candidate_attributes": [
+        "distinct cruciform or rectangular building footprints",
+        "prominent tall steeples or spires",
+        "long sharp shadows",
+        "dark or cross-shaped roofs",
+        "surrounded by paved parking lots or small green courtyards",
+        "highly visible dark linear shadows"
+      ],
+      "filtered_attributes": [
+        "distinct cruciform or rectangular building footprints",
+        "prominent tall steeples or spires",
+        "dark or cross-shaped roofs"
+      ]
+    },
+    {
+      "id": 27,
+      "label": "stadium",
+      "name": "stadium",
+      "description": "a photo of a stadium. massive oval or circular footprints, distinct tiered seating structures, central bright green rectangular field, concentric rings of gray or blue seats.",
+      "raw_description": "Stadiums are highly conspicuous in overhead imagery due to their massive, oval or circular footprints and distinct tiered seating structures. They feature a central bright green rectangular field surrounded by concentric rings of gray or blue seats. Large surrounding parking lots and access roads further highlight their massive, imposing architectural scale.",
+      "candidate_attributes": [
+        "massive oval or circular footprints",
+        "distinct tiered seating structures",
+        "central bright green rectangular field",
+        "concentric rings of gray or blue seats",
+        "large surrounding parking lots and access roads",
+        "massive imposing architectural scale"
+      ],
+      "filtered_attributes": [
+        "massive oval or circular footprints",
+        "distinct tiered seating structures",
+        "central bright green rectangular field",
+        "concentric rings of gray or blue seats"
+      ]
+    },
+    {
+      "id": 28,
+      "label": "square",
+      "name": "urban square",
+      "description": "a photo of a urban square. large open geometrically shaped paved areas, symmetrical patterns, small decorative trees and fountains, surrounded by dense continuous rows of buildings, lack of vehicular traffic.",
+      "raw_description": "Urban squares appear as large, open, geometrically shaped paved areas in the center of city blocks. Overhead imagery shows them as uniform gray or light-colored surfaces, often featuring symmetrical patterns, walkways, small decorative trees, and fountains. They are distinctly surrounded by dense, continuous rows of buildings and lack the vehicular traffic of standard streets.",
+      "candidate_attributes": [
+        "large open geometrically shaped paved areas",
+        "uniform gray or light-colored surfaces",
+        "symmetrical patterns",
+        "small decorative trees and fountains",
+        "surrounded by dense continuous rows of buildings",
+        "lack of vehicular traffic"
+      ],
+      "filtered_attributes": [
+        "large open geometrically shaped paved areas",
+        "symmetrical patterns",
+        "small decorative trees and fountains",
+        "surrounded by dense continuous rows of buildings",
+        "lack of vehicular traffic"
+      ]
+    },
+    {
+      "id": 29,
+      "label": "beach",
+      "name": "beach",
+      "description": "a photo of a beach. narrow elongated strips of sand, gentle curved boundaries following the coastline, high contrast between bright sand and dark water, situated between ocean and inland vegetation.",
+      "raw_description": "Beaches appear as narrow, elongated strips of light tan or white sand situated between the dark blue ocean and inland vegetation. In overhead imagery, they display a smooth, uniform texture with gentle, curved boundaries following the coastline. The contrast between the bright sandy shore, the dark water, and the green coastal plants is highly distinct.",
+      "candidate_attributes": [
+        "narrow elongated strips of sand",
+        "light tan or white sand",
+        "smooth uniform texture",
+        "gentle curved boundaries following the coastline",
+        "high contrast between bright sand and dark water",
+        "situated between ocean and inland vegetation"
+      ],
+      "filtered_attributes": [
+        "narrow elongated strips of sand",
+        "gentle curved boundaries following the coastline",
+        "high contrast between bright sand and dark water",
+        "situated between ocean and inland vegetation"
+      ]
+    }
+  ]
+}

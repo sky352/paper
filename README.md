@@ -17,4 +17,7 @@ Lightweight, BiMoRS-free parameter-efficient CLIP ViT-B/16 adaptation framework 
 ## Repository Structure
 
 - `EXPERIMENTS.md`: Consolidated experiment log with full 3-seed metrics, ablations, negative controls, LLM description aggregation benchmarks, and checkpoint inventory.
-- `experiments/`: Clean `entry.py`, `launch.py`, `protocol.json`, and `comparison.json` for the 5 kept non-duplicate milestone models (model weights `*.pth.tar` are excluded via `.gitignore` and archived on the training server).
+- `src/`: Core CLIP ViT-B/16, Dassl trainer (`train.py`, `trainers/bimors.py`), datasets (`datasets/`), configs (`configs/`), and caption utilities (`gen_caption/`).
+- `runner/`: Shared training/evaluation runner helpers (`run.py`, `base_launch.py`, `diagnosis_entry.py`).
+- `descriptions/`: Qwen3.7-plus class descriptions (`descriptions.json`, `descriptions_fica.json`) and pre-encoded frozen CLIP text feature cache (`class_features.pt`, 192 KB).
+- `experiments/`: Clean `entry.py`, `launch.py`, `protocol.json`, and `comparison.json` for the 5 kept non-duplicate milestone models (binary weights `*.pth.tar` are excluded via `.gitignore` and archived on the training server).

@@ -1,7 +1,10 @@
 # Model weights & large binary caches
-*.pth
-*.pth.tar
 *.pt
+!descriptions/class_features.pth
+*.pt
+!descriptions/class_features.pth.tar
+*.pt
+!descriptions/class_features.pt
 *.ckpt
 *.bin
 *.safetensors

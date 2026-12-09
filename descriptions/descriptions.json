@@ -1,0 +1,199 @@
+{
+  "dataset": "RSICD",
+  "model": "qwen3.7-plus",
+  "class_count": 30,
+  "classes": [
+    {
+      "id": 0,
+      "label": "center",
+      "name": "urban center",
+      "description": "Dense, mixed-size city blocks cluster around a tight network of intersecting streets. Several connected blocks combine varied roof footprints with narrow gaps and relatively little open ground."
+    },
+    {
+      "id": 1,
+      "label": "farmland",
+      "name": "farmland",
+      "description": "Large, regular geometric patches of cultivated crops form distinct rectangular or polygonal grids. Visible parallel crop rows and structured field boundaries define these highly organized, uniform agricultural plots."
+    },
+    {
+      "id": 2,
+      "label": "baseballfield",
+      "name": "baseball field",
+      "description": "A diamond-shaped infield opens into a broad, fan-shaped outfield. The straight baselines meet the curved outer edge of the playing area, with the infield geometry remaining visible on fields without seating."
+    },
+    {
+      "id": 3,
+      "label": "playground",
+      "name": "outdoor playground",
+      "description": "Small, irregularly shaped paved or rubberized areas feature scattered compact equipment and small multi-use courts. These fragmented, low-profile recreational surfaces provide diverse, small-scale activity zones within a limited footprint."
+    },
+    {
+      "id": 4,
+      "label": "industrial",
+      "name": "industrial area",
+      "description": "Extensive flat-roofed rectangular warehouses and factories dominate the landscape, connected by wide access roads and loading docks. This sprawling arrangement of large, uniform building footprints creates a highly structured, heavy-duty environment."
+    },
+    {
+      "id": 5,
+      "label": "storagetanks",
+      "name": "storage tank area",
+      "description": "Tight geometric grids of circular, cylindrical tanks with flat or conical roofs dominate the area. These highly uniform, repeating circular footprints are densely packed together in organized, repetitive clusters."
+    },
+    {
+      "id": 6,
+      "label": "resort",
+      "name": "resort",
+      "description": "Clusters of low-rise buildings are heavily interspersed with dense landscaping, swimming pools, and paved recreational pathways. This highly manicured, facility-rich environment blends structured architecture with abundant, organized green space."
+    },
+    {
+      "id": 7,
+      "label": "forest",
+      "name": "forest",
+      "description": "A broad, connected tree canopy covers most of the scene. Repeating tree crowns produce a textured pattern, with occasional small clearings or tracks breaking up the canopy."
+    },
+    {
+      "id": 8,
+      "label": "bridge",
+      "name": "bridge",
+      "description": "A narrow deck crosses a distinct gap such as a river, linking approach roads on either side. The continuous deck is generally visible against the surface it crosses."
+    },
+    {
+      "id": 9,
+      "label": "port",
+      "name": "port",
+      "description": "Extensive docks, piers, and jetties project directly into the water, featuring moored ships and adjacent paved cargo storage. This distinct waterfront infrastructure interacts dynamically with the water edge for maritime logistics."
+    },
+    {
+      "id": 10,
+      "label": "railwaystation",
+      "name": "railway station",
+      "description": "Multiple parallel train tracks converge at elongated platforms and large terminal buildings. The linear track layout and distinct passenger platforms form a highly structured, elongated geometric pattern."
+    },
+    {
+      "id": 11,
+      "label": "sparseresidential",
+      "name": "sparse residential area",
+      "description": "Scattered, individual detached houses sit on large, irregularly shaped vegetated lots connected by winding roads. The low building density and expansive private yards create a highly dispersed spatial pattern."
+    },
+    {
+      "id": 12,
+      "label": "viaduct",
+      "name": "viaduct",
+      "description": "A long, continuous elevated transit line is supported by regularly spaced pillars, forming an unbroken linear structure. The straight or gently curving path spans continuously across varied underlying terrain."
+    },
+    {
+      "id": 13,
+      "label": "airport",
+      "name": "airport",
+      "description": "Expansive paved runways and intersecting taxiways connect to large terminal buildings and aircraft aprons. The massive, elongated geometric paved areas and distinct terminal complexes dominate the landscape."
+    },
+    {
+      "id": 14,
+      "label": "denseresidential",
+      "name": "dense residential area",
+      "description": "Tightly packed, uniform rows of small houses with minimal green space are intersected by narrow streets. The high density of small, closely spaced rooftops creates a highly textured pattern."
+    },
+    {
+      "id": 15,
+      "label": "school",
+      "name": "school campus",
+      "description": "Large central academic buildings are surrounded by distinct athletic fields, running tracks, and paved courtyards. The combination of substantial rectangular buildings and adjacent, clearly marked sports facilities forms a cohesive campus."
+    },
+    {
+      "id": 16,
+      "label": "mountain",
+      "name": "mountain",
+      "description": "Rugged, highly textured topography features steep slopes, sharp ridges, and deep valleys with exposed rock or sparse vegetation. The complex, three-dimensional terrain creates irregular contours and a highly varied surface texture."
+    },
+    {
+      "id": 17,
+      "label": "park",
+      "name": "urban park",
+      "description": "Large contiguous vegetated areas feature winding paths, scattered trees, and small recreational facilities embedded within an urban grid. The mix of dense tree clusters and open grassy lawns creates an irregular, organic shape."
+    },
+    {
+      "id": 18,
+      "label": "commercial",
+      "name": "commercial area",
+      "description": "Large, flat-roofed retail buildings are surrounded by expansive paved parking lots and wide access roads. The prominent, uniform rectangular building footprints and extensive adjacent asphalt areas create a highly structured layout."
+    },
+    {
+      "id": 19,
+      "label": "parking",
+      "name": "parking lot",
+      "description": "Large, uniformly paved rectangular areas are subdivided by parallel lines indicating individual vehicle spaces, often filled with small cars. The highly regular, grid-like asphalt pattern and dense arrangement of small objects dominate the view."
+    },
+    {
+      "id": 20,
+      "label": "mediumresidential",
+      "name": "medium-density residential area",
+      "description": "Moderately sized, detached rooftops arranged in a regular grid with uniform, visible green yards and narrow driveways between them. The intermediate housing density shows distinct, consistent gaps between individual structures across the neighborhood."
+    },
+    {
+      "id": 21,
+      "label": "meadow",
+      "name": "meadow",
+      "description": "An open expanse of short vegetation has a relatively even texture and few tall trees. The cover appears broadly continuous, with sparse or irregular internal boundaries and little evidence of repeated crop rows."
+    },
+    {
+      "id": 22,
+      "label": "pond",
+      "name": "pond",
+      "description": "A small, enclosed body of smooth water completely surrounded by land, often featuring an irregular or geometric shoreline. It forms a distinct, isolated pool with a fully continuous perimeter."
+    },
+    {
+      "id": 23,
+      "label": "river",
+      "name": "river",
+      "description": "A continuous, linear expanse of smooth water meandering or flowing straight across the landscape, maintaining a relatively consistent width. It forms a long, unbroken channel connecting across the entire scene."
+    },
+    {
+      "id": 24,
+      "label": "bareland",
+      "name": "bare land",
+      "description": "Exposed soil or rock dominates a roughly bounded patch, with little continuous vegetation. Grading marks, uneven ground, or scattered scrub can interrupt the surface."
+    },
+    {
+      "id": 25,
+      "label": "desert",
+      "name": "desert",
+      "description": "A vast, arid expanse characterized by extensive sand dunes, wind-blown ripples, or dry, cracked earth patterns. It covers large, continuous areas with sweeping, rolling surface textures across the landscape."
+    },
+    {
+      "id": 26,
+      "label": "church",
+      "name": "church",
+      "description": "A prominent building may show a cruciform plan, an elongated nave, or a tower footprint. It often occupies a distinct parcel with a small forecourt or garden and a setback from nearby buildings."
+    },
+    {
+      "id": 27,
+      "label": "stadium",
+      "name": "stadium",
+      "description": "A massive, oval or circular structure featuring concentric tiers of seating surrounding a central rectangular or elliptical field. Its large, continuous footprint and distinct radial symmetry dominate the surrounding area."
+    },
+    {
+      "id": 28,
+      "label": "square",
+      "name": "urban square",
+      "description": "A large, open, geometrically shaped paved area designed for pedestrians, featuring a smooth, unobstructed surface. It is typically enclosed by surrounding buildings and provides a wide, continuous open space."
+    },
+    {
+      "id": 29,
+      "label": "beach",
+      "name": "beach",
+      "description": "A narrow, continuous strip of smooth sand situated directly between a landmass and a large body of water, often showing parallel wave wash lines. It forms a distinct coastal boundary."
+    }
+  ],
+  "editorial_review": {
+    "reviewed_labels": [
+      "bareland",
+      "baseballfield",
+      "bridge",
+      "center",
+      "church",
+      "forest",
+      "meadow"
+    ],
+    "purpose": "Clarify overhead-visible cues and make optional features non-mandatory."
+  }
+}
